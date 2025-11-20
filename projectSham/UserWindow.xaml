@@ -1,0 +1,84 @@
+<Window x:Class="projectSham.UserWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Личный кабинет читателя"
+        Height="550"
+        Width="900"
+        WindowStartupLocation="CenterScreen"
+        Loaded="UserWindow_Loaded">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Каталог библиотеки"
+                   FontSize="22"
+                   FontWeight="SemiBold"/>
+
+        <Grid Grid.Row="1" Margin="0,12,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Вы вошли как: " FontWeight="SemiBold"/>
+                <TextBlock x:Name="CurrentUserTextBlock" Margin="6,0,0,0"/>
+            </StackPanel>
+
+            <Button Grid.Column="1"
+                    Content="Выйти"
+                    Width="120"
+                    HorizontalAlignment="Left"
+                    Click="LogoutButton_Click"/>
+        </Grid>
+
+        <Grid Grid.Row="2" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <DataGrid x:Name="BooksDataGrid"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      SelectionChanged="BooksDataGrid_SelectionChanged"
+                      Margin="0,0,12,0">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="2*"/>
+                    <DataGridTextColumn Header="Автор" Binding="{Binding Author}" Width="2*"/>
+                    <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="*"/>
+                    <DataGridTextColumn Header="Выдан" Binding="{Binding IssuedToUser.Username}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <Border Grid.Column="1" Padding="12" BorderBrush="#DDD" BorderThickness="1" CornerRadius="8">
+                <StackPanel>
+                    <TextBlock Text="Подробности" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Описание" FontWeight="SemiBold"/>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,4,0,10" Height="120">
+                        <TextBlock x:Name="DescriptionTextBlock" TextWrapping="Wrap"/>
+                    </ScrollViewer>
+
+                    <TextBlock Text="Статус" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="StatusTextBlock" Margin="0,4,0,10"/>
+
+                    <TextBlock Text="Книга выдана" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="IssuedToTextBlock" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="IssueButton" Content="Взять книгу" Width="140" Margin="0,0,8,0" Click="IssueButton_Click"/>
+            <Button x:Name="ReturnButton" Content="Вернуть книгу" Width="140" Click="ReturnButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
+
